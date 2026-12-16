@@ -1,0 +1,253 @@
+.page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 28rpx 24rpx 60rpx;
+}
+
+/* 顶部 */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.brand { display: flex; flex-direction: column; }
+.brand-title { font-size: 38rpx; font-weight: 700; letter-spacing: 4rpx; }
+.brand-sub { margin-top: 6rpx; color: var(--muted); font-size: 22rpx; }
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  padding: 10rpx 20rpx;
+  background: #fff;
+  border: 2rpx solid #e4d9c6;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+}
+.user-dot { width: 14rpx; height: 14rpx; border-radius: 50%; background: #3aa675; margin-right: 10rpx; }
+
+.login-btn {
+  margin: 0;
+  padding: 10rpx 28rpx;
+  background: var(--ink);
+  color: #fff;
+  font-size: 24rpx;
+  border-radius: 999rpx;
+}
+.login-btn::after { border: none; }
+
+.login-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14rpx 20rpx;
+  margin-bottom: 16rpx;
+  background: #fff6e6;
+  border: 2rpx solid #f0dcae;
+  border-radius: 12rpx;
+  color: #8a6d33;
+  font-size: 22rpx;
+}
+.login-hint-link { color: #b07d16; font-weight: 600; }
+
+/* 状态栏 */
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin-bottom: 18rpx;
+}
+.turn-badge {
+  padding: 10rpx 24rpx;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #fff;
+}
+.turn-red { background: var(--red); }
+.turn-black { background: var(--black); }
+.check-badge {
+  padding: 10rpx 20rpx;
+  border-radius: 999rpx;
+  background: #ffe9e5;
+  color: var(--red);
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+/* 棋盘 */
+.board-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 28rpx;
+}
+.board {
+  position: relative;
+  width: 652rpx;
+  height: 726rpx;
+  background: var(--board);
+  border-radius: 10rpx;
+  box-shadow: 0 8rpx 24rpx rgba(80, 55, 20, 0.22), inset 0 0 40rpx rgba(150, 100, 40, 0.15);
+}
+.board-frame {
+  position: absolute;
+  left: 22rpx; top: 22rpx; right: 22rpx; bottom: 22rpx;
+  border: 4rpx solid var(--line);
+  border-radius: 4rpx;
+  pointer-events: none;
+}
+.vline {
+  position: absolute;
+  top: 30rpx;
+  width: 2rpx;
+  height: 666rpx;
+  background: var(--line);
+}
+.hline {
+  position: absolute;
+  left: 30rpx;
+  height: 2rpx;
+  width: 592rpx;
+  background: var(--line);
+}
+.diag-line {
+  position: absolute;
+  width: 210rpx;
+  height: 2rpx;
+  background: var(--line);
+  transform-origin: center center;
+}
+.river {
+  position: absolute;
+  left: 30rpx;
+  top: 328rpx;
+  width: 592rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: var(--board);
+}
+.river-text {
+  font-size: 34rpx;
+  font-weight: 700;
+  letter-spacing: 8rpx;
+  color: var(--line);
+}
+
+/* 交叉点热区（中心对齐交叉点） */
+.point { position: relative; width: 0; height: 0; }
+.point-cell {
+  position: absolute;
+  width: 74rpx;
+  height: 74rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.point-last::before {
+  content: '';
+  position: absolute;
+  width: 70rpx; height: 70rpx;
+  border: 3rpx dashed rgba(184, 134, 59, 0.8);
+  border-radius: 50%;
+}
+
+/* 可落子标记 */
+.target-mark {
+  position: absolute;
+  width: 24rpx; height: 24rpx;
+  border-radius: 50%;
+  background: rgba(43, 33, 24, 0.28);
+}
+.target-capture {
+  position: absolute;
+  width: 76rpx; height: 76rpx;
+  border: 5rpx solid rgba(192, 40, 31, 0.75);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+/* 棋子 */
+.piece {
+  position: relative;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  font-weight: 800;
+  box-shadow: 0 3rpx 6rpx rgba(0,0,0,0.28), inset 0 0 0 3rpx rgba(255,255,255,0.35);
+  z-index: 5;
+}
+.piece-red {
+  background: radial-gradient(circle at 35% 30%, #e8564c, #a81c14);
+  color: #fff5e9;
+  border: 3rpx solid #7d130d;
+}
+.piece-black {
+  background: radial-gradient(circle at 35% 30%, #4a453d, #1c1a17);
+  color: #f3ead9;
+  border: 3rpx solid #0d0c0a;
+}
+.piece-selected {
+  box-shadow: 0 0 0 6rpx rgba(184, 134, 59, 0.9), 0 4rpx 8rpx rgba(0,0,0,0.3);
+  transform: scale(1.06);
+}
+
+/* 难度 */
+.section-label { font-size: 24rpx; color: var(--muted); margin: 6rpx 0 14rpx; }
+.difficulty-row { display: flex; gap: 16rpx; margin-bottom: 24rpx; }
+.diff-chip {
+  flex: 1;
+  text-align: center;
+  padding: 14rpx 0;
+  background: #fff;
+  border: 2rpx solid #e4d9c6;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: var(--muted);
+}
+.diff-active {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+  font-weight: 600;
+}
+
+/* 操作按钮 */
+.action-row { display: flex; gap: 16rpx; margin-bottom: 28rpx; }
+.act-btn { flex: 1; margin: 0; }
+
+/* 信息卡 */
+.info-card {
+  background: #fff;
+  border: 2rpx solid #e4d9c6;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+.info-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16rpx; }
+.info-title { font-size: 28rpx; font-weight: 700; }
+.info-meta { font-size: 22rpx; color: var(--muted); }
+.move-log { width: 100%; white-space: nowrap; }
+.move-text { font-size: 26rpx; color: #5c5144; }
+
+/* 战绩概览 */
+.stats-card {
+  display: flex;
+  background: #fff;
+  border: 2rpx solid #e4d9c6;
+  border-radius: 16rpx;
+  padding: 24rpx 12rpx;
+}
+.stat-item { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.stat-num { font-size: 36rpx; font-weight: 800; }
+.stat-win { color: var(--red); }
+.stat-streak { color: var(--accent); }
+.stat-label { margin-top: 6rpx; font-size: 22rpx; color: var(--muted); }
+
+.save-note { display: block; text-align: center; margin-top: 16rpx; font-size: 22rpx; color: var(--muted); }

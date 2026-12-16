@@ -1,0 +1,17 @@
+# 依赖与构建产物
+node_modules/
+miniprogram_npm/
+
+# 微信开发者工具本地配置
+project.private.config.json
+.wxcloudrun/
+
+# WorkBuddy 本地脚手架元数据
+.workbuddy/
+
+# 编辑器 / 系统文件
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

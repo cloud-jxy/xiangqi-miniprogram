@@ -1,0 +1,42 @@
+/* 全局：中式木质棋盘风格 */
+page {
+  --ink: #2b2118;
+  --paper: #f4ede1;
+  --board: #e8c98f;
+  --line: #7a5230;
+  --red: #c0281f;
+  --red-soft: #f6e2dc;
+  --black: #23201c;
+  --muted: #8b7d6a;
+  --accent: #b8863b;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+button {
+  border-radius: 12rpx;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: #fff;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  padding: 16rpx 0;
+  line-height: 1.4;
+}
+
+.btn-primary::after { border: none; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 2rpx solid var(--line);
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  padding: 14rpx 0;
+  line-height: 1.4;
+}
+
+.btn-ghost::after { border: none; }

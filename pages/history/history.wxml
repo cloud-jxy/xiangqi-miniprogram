@@ -1,0 +1,62 @@
+<view class="page">
+
+  <view class="head">
+    <text class="head-title">我的战绩</text>
+    <view class="user-chip" wx:if="{{authState === 'signed-in'}}">
+      <text class="user-dot"></text><text>{{userNick}}</text>
+    </view>
+  </view>
+
+  <!-- 加载态 -->
+  <view class="state-card" wx:if="{{viewState === 'loading'}}">
+    <view class="spinner"></view>
+    <text class="state-title">正在加载战绩</text>
+  </view>
+
+  <!-- 未登录 -->
+  <view class="state-card" wx:elif="{{authState === 'signed-out'}}">
+    <text class="state-icon">♟</text>
+    <text class="state-title">登录后查看战绩</text>
+    <text class="state-desc">微信一键登录，随时回顾你的对局记录</text>
+    <button class="btn-primary state-btn" bindtap="onWechatLogin">微信登录</button>
+  </view>
+
+  <!-- 错误态 -->
+  <view class="state-card" wx:elif="{{viewState === 'error'}}">
+    <text class="state-icon">!</text>
+    <text class="state-title">加载失败</text>
+    <text class="state-desc">{{errorMsg}}</text>
+    <button class="btn-primary state-btn" bindtap="onRetry">重新加载</button>
+  </view>
+
+  <!-- 空态 -->
+  <view class="state-card" wx:elif="{{viewState === 'empty'}}">
+    <text class="state-icon">○</text>
+    <text class="state-title">还没有对局记录</text>
+    <text class="state-desc">去下一盘棋，你的战绩会出现在这里</text>
+    <button class="btn-primary state-btn" bindtap="goPlay">去对弈</button>
+  </view>
+
+  <!-- 正常内容 -->
+  <block wx:else>
+    <view class="stats-card">
+      <view class="stat-item"><text class="stat-num">{{stats.total}}</text><text class="stat-label">总对局</text></view>
+      <view class="stat-item"><text class="stat-num stat-win">{{stats.wins}}</text><text class="stat-label">胜</text></view>
+      <view class="stat-item"><text class="stat-num">{{stats.losses}}</text><text class="stat-label">负</text></view>
+      <view class="stat-item"><text class="stat-num">{{stats.draws}}</text><text class="stat-label">和</text></view>
+      <view class="stat-item"><text class="stat-num stat-streak">{{stats.bestStreak}}</text><text class="stat-label">最高连胜</text></view>
+    </view>
+
+    <view class="section-label">对局记录</view>
+    <view class="record-list">
+      <view class="record-item" wx:for="{{records}}" wx:key="id">
+        <view class="result-badge result-{{item.result}}">{{item.resultLabel}}</view>
+        <view class="record-main">
+          <text class="record-line1">{{item.difficulty}}难度 · 执红 vs AI</text>
+          <text class="record-line2">{{item.moveCount}} 回合 · {{item.durationText}}</text>
+        </view>
+        <text class="record-time">{{item.timeText}}</text>
+      </view>
+    </view>
+  </block>
+</view>

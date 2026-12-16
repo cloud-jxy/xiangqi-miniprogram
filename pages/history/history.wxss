@@ -1,0 +1,55 @@
+.page { box-sizing: border-box; min-height: 100vh; padding: 36rpx 24rpx 60rpx; }
+
+.head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28rpx; }
+.head-title { font-size: 40rpx; font-weight: 700; letter-spacing: 2rpx; }
+.user-chip {
+  display: flex; align-items: center; padding: 10rpx 20rpx;
+  background: #fff; border: 2rpx solid #e4d9c6; border-radius: 999rpx; font-size: 24rpx;
+}
+.user-dot { width: 14rpx; height: 14rpx; border-radius: 50%; background: #3aa675; margin-right: 10rpx; }
+
+.stats-card {
+  display: flex; background: #fff; border: 2rpx solid #e4d9c6;
+  border-radius: 16rpx; padding: 28rpx 12rpx; margin-bottom: 32rpx;
+}
+.stat-item { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.stat-num { font-size: 38rpx; font-weight: 800; }
+.stat-win { color: var(--red); }
+.stat-streak { color: var(--accent); }
+.stat-label { margin-top: 8rpx; font-size: 22rpx; color: var(--muted); }
+
+.section-label { font-size: 24rpx; color: var(--muted); margin-bottom: 16rpx; }
+.record-list { background: #fff; border: 2rpx solid #e4d9c6; border-radius: 16rpx; overflow: hidden; }
+.record-item {
+  display: flex; align-items: center; padding: 24rpx 20rpx;
+  border-bottom: 2rpx solid #f2ece0;
+}
+.record-item:last-child { border-bottom: none; }
+.result-badge {
+  width: 64rpx; height: 64rpx; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30rpx; font-weight: 800; color: #fff; margin-right: 20rpx;
+}
+.result-win { background: var(--red); }
+.result-lose { background: var(--black); }
+.result-draw { background: var(--muted); }
+.record-main { display: flex; flex-direction: column; flex: 1; }
+.record-line1 { font-size: 28rpx; font-weight: 600; }
+.record-line2 { margin-top: 6rpx; font-size: 22rpx; color: var(--muted); }
+.record-time { font-size: 20rpx; color: var(--muted); }
+
+.state-card {
+  display: flex; min-height: 480rpx; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  background: #fff; border: 2rpx solid #e4d9c6; border-radius: 16rpx; padding: 40rpx;
+}
+.spinner {
+  width: 48rpx; height: 48rpx; border: 6rpx solid #ead9bc;
+  border-top-color: var(--accent); border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.state-icon { font-size: 72rpx; color: var(--accent); }
+.state-title { margin-top: 24rpx; font-size: 32rpx; font-weight: 700; }
+.state-desc { margin-top: 12rpx; font-size: 24rpx; color: var(--muted); line-height: 1.6; }
+.state-btn { margin-top: 32rpx; width: 320rpx; }

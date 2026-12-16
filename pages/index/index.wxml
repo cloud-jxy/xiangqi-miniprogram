@@ -1,0 +1,114 @@
+<view class="page">
+
+  <!-- 顶部：标题与身份 -->
+  <view class="topbar">
+    <view class="brand">
+      <text class="brand-title">楚河 · 汉界</text>
+      <text class="brand-sub">中国象棋 · 人机对弈</text>
+    </view>
+    <view class="user-chip" wx:if="{{authState === 'signed-in'}}">
+      <text class="user-dot"></text><text>{{userNick}}</text>
+    </view>
+    <button class="login-btn" wx:elif="{{authState === 'signed-out'}}" bindtap="onWechatLogin">登录</button>
+  </view>
+
+  <view class="login-hint" wx:if="{{authState === 'signed-out'}}">
+    <text>微信登录后即可保存战绩与查看历史对局</text>
+    <text class="login-hint-link" bindtap="onWechatLogin">立即登录 ›</text>
+  </view>
+
+  <!-- 状态栏 -->
+  <view class="status-bar">
+    <view class="turn-badge {{turn === 'r' ? 'turn-red' : 'turn-black'}}">
+      <text wx:if="{{thinking}}">AI 思考中…</text>
+      <text wx:elif="{{gameOver}}">对局结束</text>
+      <text wx:elif="{{turn === 'r'}}">轮到你走（红）</text>
+      <text wx:else>轮到 AI 走（黑）</text>
+    </view>
+    <view class="check-badge" wx:if="{{checkSide && !gameOver}}">
+      {{checkSide === 'r' ? '将军！' : '被将军'}}
+    </view>
+  </view>
+
+  <!-- 棋盘：格距 74rpx，起点 30rpx -->
+  <view class="board-wrap">
+    <view class="board">
+      <view class="board-frame"></view>
+      <!-- 竖线 9 条 / 横线 10 条 -->
+      <view class="vline" wx:for="{{9}}" wx:key="*this" style="left:{{item * 74 + 30}}rpx"></view>
+      <view class="hline" wx:for="{{10}}" wx:key="*this" style="top:{{item * 74 + 30}}rpx"></view>
+
+      <!-- 九宫斜线（黑方上 / 红方下），中心定位后旋转 -->
+      <view class="diag-line" style="left:221rpx;top:103rpx;transform:rotate(45deg)"></view>
+      <view class="diag-line" style="left:221rpx;top:103rpx;transform:rotate(-45deg)"></view>
+      <view class="diag-line" style="left:221rpx;top:621rpx;transform:rotate(45deg)"></view>
+      <view class="diag-line" style="left:221rpx;top:621rpx;transform:rotate(-45deg)"></view>
+
+      <!-- 楚河汉界 -->
+      <view class="river">
+        <text class="river-text">楚 河</text>
+        <text class="river-text">汉 界</text>
+      </view>
+
+      <!-- 交叉点点击热区 + 棋子 -->
+      <view
+        class="point"
+        wx:for="{{grid}}"
+        wx:for-item="row"
+        wx:for-index="rowIndex"
+        wx:key="rowIndex"
+        style="top:0"
+      >
+        <view
+          class="point-cell {{cell.isLast ? 'point-last' : ''}}"
+          wx:for="{{row}}"
+          wx:for-item="cell"
+          wx:key="x"
+          style="left:{{cell.x * 74 - 7}}rpx;top:{{cell.y * 74 - 7}}rpx"
+          data-x="{{cell.x}}"
+          data-y="{{cell.y}}"
+          bindtap="onCellTap"
+        >
+          <view wx:if="{{cell.isTarget && !cell.piece}}" class="target-mark"></view>
+          <view wx:if="{{cell.isTarget && cell.piece}}" class="target-capture"></view>
+          <view wx:if="{{cell.piece}}" class="piece {{cell.isRed ? 'piece-red' : 'piece-black'}} {{cell.selected ? 'piece-selected' : ''}}">
+            <text>{{cell.text}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-label">对手难度</view>
+  <view class="difficulty-row">
+    <view class="diff-chip {{difficulty === 'easy' ? 'diff-active' : ''}}" data-diff="easy" bindtap="onDifficultyChange">入门</view>
+    <view class="diff-chip {{difficulty === 'normal' ? 'diff-active' : ''}}" data-diff="normal" bindtap="onDifficultyChange">进阶</view>
+    <view class="diff-chip {{difficulty === 'hard' ? 'diff-active' : ''}}" data-diff="hard" bindtap="onDifficultyChange">高手</view>
+  </view>
+
+  <view class="action-row">
+    <button class="btn-ghost act-btn" bindtap="onUndo">悔棋</button>
+    <button class="btn-primary act-btn" bindtap="onNewGame">重新开局</button>
+    <button class="btn-ghost act-btn" bindtap="goHistory">战绩</button>
+  </view>
+
+  <view class="info-card">
+    <view class="info-head">
+      <text class="info-title">本局棋谱</text>
+      <text class="info-meta">共 {{moveCount}} 步</text>
+    </view>
+    <scroll-view class="move-log" scroll-x>
+      <text class="move-text">{{historyText || '落子后这里会记录棋谱'}}</text>
+    </scroll-view>
+  </view>
+
+  <view class="stats-card" wx:if="{{authState === 'signed-in'}}">
+    <view class="stat-item"><text class="stat-num">{{stats.total}}</text><text class="stat-label">总对局</text></view>
+    <view class="stat-item"><text class="stat-num stat-win">{{stats.wins}}</text><text class="stat-label">胜</text></view>
+    <view class="stat-item"><text class="stat-num">{{stats.losses}}</text><text class="stat-label">负</text></view>
+    <view class="stat-item"><text class="stat-num">{{stats.draws}}</text><text class="stat-label">和</text></view>
+    <view class="stat-item"><text class="stat-num stat-streak">{{stats.currentStreak}}</text><text class="stat-label">连胜</text></view>
+  </view>
+
+  <text class="save-note" wx:if="{{saveNote}}">{{saveNote}}</text>
+</view>
