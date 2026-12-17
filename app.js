@@ -1,9 +1,5 @@
 const { cloud } = require('./utils/cloud');
 
-try {
-  require('@tencent-ai/workbuddy-analytics').init({ applicationId: '__WORKBUDDY_APPLICATION_ID__' });
-} catch (_) {}
-
 App({
   globalData: {
     appName: '中国象棋',
@@ -24,6 +20,6 @@ App({
   },
 
   onLaunch() {
-    // 统计 SDK 在 App 之前已初始化，这里不做额外处理
+    // CloudBase 客户端在 utils/cloud.js 中按需初始化
   },
 });

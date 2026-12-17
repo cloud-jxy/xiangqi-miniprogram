@@ -1,4 +1,4 @@
-// 对局记录数据访问层：基于 workbuddy-data-access 封装 chess_games 表
+// 对局记录数据访问层：封装腾讯云 CloudBase PostgreSQL 的 chess_games 表
 const { cloud } = require('./cloud');
 const { createTableAccess } = require('./workbuddy-data-access');
 
