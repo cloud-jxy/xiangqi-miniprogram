@@ -1,0 +1,9 @@
+{
+  "name": "games-cloud-function",
+  "version": "1.0.0",
+  "description": "中国象棋战绩读写云函数",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^4.0.0"
+  }
+}
